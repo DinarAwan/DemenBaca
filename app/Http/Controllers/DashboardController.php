@@ -38,7 +38,7 @@ class DashboardController extends Controller
 
         $data = DB::table('peminjaman')
         ->selectRaw('DATE(tanggal_pinjam) as tanggal, COUNT(*) as total')
-        // ->whereMonth('tanggal_pinjam', $today->month)                                                                                                                       //untuk hanya mengambil bulan ini - hilangkan ini jika inginmmengambil data secara penuh
+        ->whereMonth('tanggal_pinjam', $today->month)                                                                                                                       //untuk hanya mengambil bulan ini - hilangkan ini jika inginmmengambil data secara penuh
         // ->whereYear('tanggal_pinjam', $today->year)                                                                                                                        //untuk hanya mengambil bulan ini tetapi untuk memastian bulan yang di ambil di tahun ini - hilangkan ini jika inginmmengambil data secara penuh
         ->groupBy('tanggal')
         ->orderBy('tanggal')

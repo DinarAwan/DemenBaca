@@ -1,13 +1,13 @@
 @extends('layout-pengguna.main')
 @section('content')
-<link rel="stylesheet" href="../css/pengguna-peminjam-index.css">
+{{-- <link rel="stylesheet" href="../css/pengguna-peminjam-index.css"> --}}
+@vite('resources/css/pengguna-peminjam-index.css')
 <div class="container-fluid px-3">
     
     <div class="flex flex-wrap -mx-2">
         @foreach ($buku as $item)
         <div class="desktop-grid-4 tablet-grid mobile-grid px-2 mb-4">
-            <div class="relative flex flex-col min-w-0 break-words bg-white border-0 border-transparent border-solid shadow-soft-xl rounded-2xl bg-clip-border">
-                <!-- Tombol Like -->        
+            <div class="card-soft relative flex flex-col min-w-0">                <!-- Tombol Like -->        
                 @auth
                 <form action="{{ $item->isLikeBy(auth()->user()) 
                     ? route('buku.unlike', $item) 
@@ -147,12 +147,6 @@
                         @endauth
                     </div>
                 </div>
-
-
-
-
-
-
                 </div>
             </div>
         </div>
@@ -163,6 +157,24 @@
 
 
 <script src="../javaScript/peminjaman-index.js"></script>
-    
+<script>
+    function toggleCommentPopup(id) {
+        const popup = document.getElementById("commentPopup" + id);
+        popup.classList.toggle("hidden");
+
+        document.body.style.overflow = popup.classList.contains("hidden") ? "" : "hidden";
+    }
+
+    // klik di area overlay untuk menutup popup
+    document.addEventListener("click", function(e) {
+        const overlays = document.querySelectorAll(".popup-overlay");
+        overlays.forEach(popup => {
+            if (!popup.classList.contains("hidden") && e.target === popup) {
+                popup.classList.add("hidden");
+                document.body.style.overflow = "";
+            }
+        });
+    });
+</script>    
 
 @endsection

@@ -1,0 +1,120 @@
+/* ===== GRID ===== */
+
+/* 5 kolom di desktop */
+.desktop-grid-5 {
+    width: 20%;
+    padding: 10px;
+}
+
+/* 3 kolom di tablet landscape */
+@media (max-width: 1200px) {
+    .desktop-grid-5 {
+        width: 25%;
+    }
+}
+
+/* 2 kolom tablet */
+@media (max-width: 992px) {
+    .desktop-grid-5 {
+        width: 33.3333%;
+    }
+}
+
+/* 2 kolom HP besar */
+@media (max-width: 768px) {
+    .desktop-grid-5 {
+        width: 50%;
+    }
+}
+
+/* 1 kolom HP */
+@media (max-width: 480px) {
+    .desktop-grid-5 {
+        width: 100%;
+    }
+}
+
+/* ===== CARD ===== */
+
+.card-soft {
+    background: #ffffff;
+    border-radius: 28px;
+    padding: 20px 10px;
+    box-shadow: 
+        8px 8px 25px rgba(0, 0, 0, 0.10),
+        -8px -8px 25px rgba(255, 255, 255, 0.7);
+    transition: 0.2s ease;
+}
+
+.card-soft:hover {
+    transform: translateY(-4px);
+    box-shadow: 
+        12px 12px 30px rgba(0, 0, 0, 0.12),
+        -12px -12px 30px rgba(255, 255, 255, 0.65);
+}
+
+/* ===== BUTTON DETAIL / PINJAM ===== */
+
+.btn-book {
+    background: linear-gradient(to right, #8b24d1, #e1007a);
+    border-radius: 12px;
+    padding: 10px 24px;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+    transition: 0.2s ease;
+}
+
+.btn-book:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.18);
+}
+
+/* ===== BUTTON KOMENTAR ===== */
+
+.comment-btn {
+    background: #7f56d9;
+    color: white;
+    border-radius: 9999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+}
+
+.comment-btn:hover {
+    transform: scale(1.04);
+}
+
+/* Icon dalam comment button */
+.comment-btn svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* ===== POPUP ===== */
+
+.popup-overlay {
+    backdrop-filter: blur(4px);
+    background: rgba(0,0,0,0.35);
+}
+
+.popup-content {
+    border-radius: 22px;
+    animation: popupShow 0.25s ease;
+    box-shadow: 0 3px 25px rgba(0,0,0,0.2);
+}
+
+@keyframes popupShow {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

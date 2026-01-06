@@ -29,6 +29,9 @@ class BukuController extends Controller
         $kategori = $this->kategoriService->getAllKategori();
         return view('buku.create', ['buku' => $kategori]);
     }
+
+
+
     public function store(Request $request){
         $request->validate([
             'foto' => 'mimes:jpeg, jpg, png, gif'
@@ -43,6 +46,21 @@ class BukuController extends Controller
         $this->bukuService->createBuku($data);
         return redirect('buku')->with('success', 'Buku berhasil ditambahkan');
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
     public function edit($id){
         $buku = $this->bukuService->getBukuById($id);
         $kategori = $this->kategoriService->getAllKategori();

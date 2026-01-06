@@ -190,7 +190,7 @@
             <div class="book-cover">
                 <!-- Placeholder untuk cover buku -->
                 <div class="book-cover-placeholder">
-                    <img src="{{ asset('1.jpg') }}" alt="QR Code">
+                    <img src="{{ url('foto').'/'.$buku->foto}}" alt="QR Code">
                 </div>
             </div>
             
@@ -236,7 +236,7 @@
         
         <div class="barcode-section">
             <div class="barcode-placeholder">
-                <img src="{{ asset('qr.png') }}" alt="" width="100px" height="100px">
+                <img src="{{ asset('/utils/qrCode.jpg') }}" alt="" width="100px" height="100px">
             </div>
             <p style="font-size: 12px; color: #666;">Scan kode ini untuk verifikasi</p>
         </div>

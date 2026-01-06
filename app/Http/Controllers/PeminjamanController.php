@@ -166,6 +166,7 @@ class PeminjamanController extends Controller
     }
 
     public function likes(Buku $buku){
+        
         $sudahLike = Like::where('user_id', Auth::id())->where('buku_id', $buku->id)->first();
 
         if(!$sudahLike){
